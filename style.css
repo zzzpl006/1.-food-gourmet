@@ -1,3 +1,4 @@
+/* 食光机 Gourmet 校园美食推荐系统 · 页面样式 */
 :root {
     --bg-color: #F8F5EE;
     --text-main: #3E2B21;
@@ -23,6 +24,8 @@ button { cursor: pointer; font-family: inherit; transition: 0.3s; border: none; 
 .navbar { background: rgba(248, 245, 238, 0.95); backdrop-filter: blur(10px); position: fixed; top: 0; left: 0; width: 100%; z-index: 1000; border-bottom: 1px solid var(--border-color); }
 .nav-container { max-width: 1200px; margin: 0 auto; height: 70px; display: flex; justify-content: space-between; align-items: center; padding: 0 20px; }
 .logo { font-size: 22px; font-weight: 700; display: flex; align-items: center; gap: 8px; cursor: pointer; }
+.logo-icon { display: inline-flex; align-items: center; justify-content: center; }
+.logo-icon svg { display: block; }
 .en-logo { font-family: 'Playfair Display', serif; font-size: 16px; font-style: italic; color: var(--text-muted); margin-left: 4px; }
 
 /* 导航链接与搜索框 */
@@ -83,6 +86,7 @@ button { cursor: pointer; font-family: inherit; transition: 0.3s; border: none; 
 .icon-circle { width: 100px; height: 100px; border-radius: 50%; background: #EADBCB; display: flex; justify-content: center; align-items: center; font-size: 44px; box-shadow: inset 0 -5px 15px rgba(0,0,0,0.05); transition: 0.3s; }
 .icon-item:hover .icon-circle { background: #DFD0BD; box-shadow: inset 0 -5px 15px rgba(0,0,0,0.1), 0 10px 20px rgba(163, 74, 40, 0.15); }
 .icon-name { font-size: 18px; font-weight: 600; letter-spacing: 1px; }
+.category-random { margin-top: 50px; display: flex; justify-content: center; }
 
 /* 盲盒区 */
 .blindbox-section { background: #F0E7D8; padding: 100px 20px; }
@@ -137,6 +141,18 @@ button { cursor: pointer; font-family: inherit; transition: 0.3s; border: none; 
 .price-filter { display: flex; align-items: center; gap: 10px; font-weight: 600; color: var(--text-muted); }
 .price-filter input { width: 80px; padding: 8px; border: 1px solid var(--border-color); background: transparent; font-size: 14px; text-align: center; color: var(--text-main); outline: none; user-select: text; }
 .price-filter input:focus { border-color: var(--primary); }
+.toolbar-right { display: flex; align-items: center; gap: 14px; }
+.sort-select { padding: 8px 12px; border: 1px solid var(--border-color); background: #fff; color: var(--text-main); border-radius: var(--radius); font-size: 14px; outline: none; cursor: pointer; }
+
+/* 数据概览看板 */
+.stat-section { padding: 40px 20px 20px; }
+.stat-cards { display: flex; justify-content: center; gap: 30px; flex-wrap: wrap; margin-bottom: 30px; }
+.stat-card { background: #fff; border: 1px solid var(--border-color); border-radius: var(--radius); box-shadow: var(--shadow); padding: 26px 40px; text-align: center; min-width: 180px; }
+.stat-num { font-size: 32px; font-weight: 700; color: var(--primary); margin-bottom: 6px; }
+.stat-label { font-size: 14px; color: var(--text-muted); letter-spacing: 1px; }
+.stat-cats { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+.stat-cat-tag { background: #F0E7D8; color: var(--text-main); padding: 8px 16px; border-radius: 50px; font-size: 14px; }
+.stat-cat-tag b { color: var(--primary); margin-left: 4px; }
 
 /* 菜品网格 */
 .food-grid {
@@ -147,8 +163,24 @@ button { cursor: pointer; font-family: inherit; transition: 0.3s; border: none; 
 }
 .food-card-v2 {
     background: white; border: 1px solid var(--border-color); transition: 0.3s;
-    border-radius: 6px; overflow: hidden;
+    border-radius: 6px; overflow: hidden; position: relative;
 }
+.food-edit-btn {
+    position: absolute; top: 10px; right: 10px; z-index: 3;
+    width: 32px; height: 32px; border-radius: 50%;
+    background: rgba(255, 255, 255, 0.92); border: 1px solid var(--border-color);
+    display: flex; justify-content: center; align-items: center;
+    font-size: 15px; color: var(--text-main); box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+}
+.food-edit-btn:hover { background: var(--primary); color: white; border-color: var(--primary); }
+.food-del-btn {
+    position: absolute; top: 10px; right: 50px; z-index: 3;
+    width: 32px; height: 32px; border-radius: 50%;
+    background: rgba(255, 255, 255, 0.92); border: 1px solid var(--border-color);
+    display: flex; justify-content: center; align-items: center;
+    font-size: 15px; color: var(--text-main); box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+}
+.food-del-btn:hover { background: #B23A2E; color: white; border-color: #B23A2E; }
 .food-card-v2:hover { box-shadow: var(--shadow); transform: translateY(-5px); border-color: var(--primary); }
 .food-img {
     height: 180px; width: 100%;
@@ -160,8 +192,8 @@ button { cursor: pointer; font-family: inherit; transition: 0.3s; border: none; 
 .food-price-v2 { display: inline-block; background: #F0E7D8; color: var(--primary); padding: 4px 12px; font-size: 16px; font-weight: 700; border-radius: var(--radius); }
 
 /* ================= 弹窗 ================= */
-.modal-overlay { position: fixed; inset: 0; background: rgba(62, 43, 33, 0.7); backdrop-filter: blur(5px); display: flex; justify-content: center; align-items: center; z-index: 2000; }
-.modal-content { background: var(--bg-color); padding: 40px; width: 420px; text-align: center; position: relative; border: 1px solid var(--primary); }
+.modal-overlay { position: fixed; inset: 0; background: rgba(62, 43, 33, 0.7); backdrop-filter: blur(5px); display: flex; align-items: flex-start; justify-content: center; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 16px 0; z-index: 2000; }
+.modal-content { background: var(--bg-color); padding: 40px; width: 420px; max-width: calc(100% - 32px); text-align: center; position: relative; border: 1px solid var(--primary); margin: auto; }
 .modal-content::before { content: ''; position: absolute; inset: 6px; border: 1px dashed var(--border-color); pointer-events: none; }
 .modal-img-wrapper { height: 220px; margin: 20px 0; background: #EADBCB; position: relative; overflow: hidden; display: flex; justify-content: center; align-items: center; }
 .modal-img-wrapper img { width: 100%; height: 100%; object-fit: cover; position: absolute; top: 0; left: 0; z-index: 2; }
@@ -174,8 +206,53 @@ button { cursor: pointer; font-family: inherit; transition: 0.3s; border: none; 
 .form-group label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 8px; color: var(--text-muted); }
 .form-group input, .form-group select { width: 100%; padding: 12px; border: 1px solid var(--border-color); background: white; outline: none; font-size: 14px; user-select: text; }
 .form-group input:focus, .form-group select:focus { border-color: var(--primary); }
+.edit-img-preview { height: 120px; margin-bottom: 8px; background: #F0EAE6; border: 1px solid var(--border-color); overflow: hidden; display: flex; justify-content: center; align-items: center; }
+.edit-img-preview img { width: 100%; height: 100%; object-fit: cover; }
+.img-file-input { margin-top: 8px; font-size: 13px; color: transparent; }
+.img-file-input::file-selector-button {
+    margin-right: 0; padding: 7px 14px; border: 1px solid var(--primary);
+    background: #fff; color: var(--primary); border-radius: var(--radius);
+    cursor: pointer; font-size: 13px;
+}
+.img-file-input::file-selector-button:hover { background: var(--primary); color: #fff; }
 .toast { position: fixed; bottom: 40px; left: 50%; transform: translateX(-50%) translateY(20px); background: var(--text-main); color: white; padding: 12px 24px; border-radius: var(--radius); opacity: 0; transition: 0.3s; z-index: 2001; font-size: 14px; pointer-events: none; }
 .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* ================= AI 推荐板块 ================= */
+.ai-float-btn {
+    position: fixed; bottom: 30px; right: 30px; width: 60px; height: 60px;
+    border-radius: 50%; background: var(--primary); color: #fff; font-size: 26px;
+    border: none; box-shadow: var(--shadow); z-index: 1500; cursor: pointer;
+}
+.ai-float-btn:hover { background: var(--primary-hover); transform: translateY(-2px); }
+.ai-chat-box {
+    position: fixed; bottom: 100px; right: 30px; width: 380px; height: 500px;
+    background: var(--card-bg); border: 1px solid var(--border-color);
+    border-radius: var(--radius); box-shadow: var(--shadow); z-index: 1500;
+    display: flex; flex-direction: column; overflow: hidden;
+}
+.chat-header {
+    padding: 14px 18px; background: var(--primary); color: #fff;
+    font-weight: 600; display: flex; justify-content: space-between; align-items: center;
+}
+.chat-close { cursor: pointer; font-size: 22px; line-height: 1; }
+.chat-content { flex: 1; padding: 16px; overflow-y: auto; }
+.chat-msg { margin-bottom: 14px; display: flex; flex-direction: column; }
+.chat-msg.user { align-items: flex-end; }
+.chat-msg.ai { align-items: stretch; }
+.chat-bubble { max-width: 78%; padding: 10px 14px; border-radius: var(--radius); font-size: 14px; line-height: 1.6; }
+.chat-msg.user .chat-bubble { background: var(--primary); color: #fff; }
+.chat-msg.ai .chat-bubble { background: #F0E7D8; color: var(--text-main); }
+.chat-food { margin-top: 10px; background: #fff; border: 1px solid var(--border-color); border-radius: 6px; overflow: hidden; }
+.chat-food img { width: 100%; height: 110px; object-fit: cover; }
+.chat-food-body { padding: 10px 12px; }
+.chat-food-name { font-weight: 600; font-size: 15px; margin-bottom: 4px; }
+.chat-food-meta { font-size: 12px; color: var(--text-muted); }
+.chat-food-price { color: var(--primary); font-weight: 700; margin-top: 4px; }
+.chat-input-area { display: flex; gap: 10px; padding: 12px 14px; border-top: 1px solid var(--border-color); }
+#aiInput { flex: 1; padding: 10px 12px; border: 1px solid var(--border-color); background: #fff; outline: none; font-size: 14px; user-select: text; }
+.chat-send { padding: 10px 18px; background: var(--primary); color: #fff; border: none; border-radius: var(--radius); font-weight: 600; cursor: pointer; }
+.chat-send:hover { background: var(--primary-hover); }
 
 @media (max-width: 900px) {
     .nav-search-wrap input { width: 120px; }
@@ -184,12 +261,70 @@ button { cursor: pointer; font-family: inherit; transition: 0.3s; border: none; 
 
 @media (max-width: 768px) {
     .carousel-section { height: 50vh; }
-    .hero-title { font-size: 32px; }
+    .hero-title { font-size: 30px; }
     .carousel-btn { display: none; }
     .blindbox-container { grid-template-columns: 1fr; }
     .icon-grid { gap: 20px; }
     .icon-circle { width: 80px; height: 80px; font-size: 36px; }
     .toolbar { flex-direction: column; gap: 20px; align-items: stretch; }
     .price-filter { justify-content: center; }
-    .nav-search-wrap { display: none; }
+    .nav-search-wrap { flex: 1 1 100%; order: -1; margin-right: 0; }
+    .nav-search-wrap input { width: 100%; }
+
+    /* 导航自适应换行 */
+    .nav-container { height: auto; flex-wrap: wrap; gap: 10px; padding: 12px 16px; }
+    .logo { font-size: 18px; }
+    .logo-icon svg { width: 26px; height: 26px; }
+    .nav-links { flex-wrap: wrap; justify-content: flex-end; gap: 12px; font-size: 13px; }
+
+    /* 统计看板 */
+    .stat-cards { gap: 12px; }
+    .stat-card { flex: 1 1 40%; min-width: 0; padding: 18px 12px; }
+    .stat-num { font-size: 24px; }
+    .stat-cats { gap: 8px; }
+    .stat-cat-tag { font-size: 12px; padding: 6px 12px; }
+
+    /* AI 聊天窗铺满窄屏 */
+    .ai-chat-box { width: calc(100% - 24px); right: 12px; bottom: 88px; height: 68vh; }
+    .ai-float-btn { width: 52px; height: 52px; bottom: 20px; right: 20px; font-size: 22px; }
+
+    /* 登录卡片 */
+    .login-card { padding: 28px 22px; }
+    .modal-content { padding: 24px 20px; }
 }
+
+@media (max-width: 480px) {
+    .hero-title { font-size: 26px; }
+    .stat-card { flex: 1 1 100%; }
+    .merchant-grid { grid-template-columns: 1fr; }
+    .food-grid { grid-template-columns: 1fr; }
+}
+
+/* ================= 登录层（本地演示） ================= */
+.login-overlay {
+    position: fixed; inset: 0; z-index: 3000;
+    background: var(--bg-color);
+    display: flex; justify-content: center; align-items: center;
+    padding: 20px;
+}
+.login-overlay.hide { display: none; }
+.login-card {
+    background: var(--card-bg); border: 1px solid var(--border-color);
+    border-radius: 8px; box-shadow: var(--shadow);
+    padding: 40px 36px; width: 100%; max-width: 380px; text-align: center;
+}
+.login-logo { font-size: 22px; font-weight: 700; color: var(--text-main); margin-bottom: 18px; }
+.login-logo span { font-family: 'Playfair Display', serif; font-style: italic; color: var(--text-muted); font-size: 16px; }
+.login-sub { color: var(--text-muted); font-size: 14px; margin-bottom: 24px; }
+.login-card .form-group { text-align: left; margin-bottom: 16px; }
+.login-card .form-group label { display: block; font-size: 13px; color: var(--text-muted); margin-bottom: 6px; }
+.login-card .form-group input {
+    width: 100%; padding: 10px 12px; border: 1px solid var(--border-color);
+    background: #fff; outline: none; font-size: 14px; user-select: text;
+}
+.login-card .form-group input:focus { border-color: var(--primary); }
+.login-error { color: #B23A2E; font-size: 13px; min-height: 18px; margin-bottom: 8px; text-align: left; }
+.login-btn { width: 100%; margin-top: 6px; }
+.login-tip { margin-top: 18px; font-size: 12px; color: var(--text-muted); }
+.logout-link { color: var(--text-muted) !important; }
+.logout-link:hover { color: var(--primary) !important; }
