@@ -1,0 +1,1319 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>食光机 - 治愈你的选择困难症</title>
+    <link href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+:root {
+    --bg-color: #F8F5EE;
+    --text-main: #3E2B21;
+    --text-muted: #8A7B72;
+    --primary: #A34A28;
+    --primary-hover: #8C3C1E;
+    --card-bg: #FFFFFF;
+    --border-color: #E5DFD3;
+    --radius: 4px;
+    --shadow: 0 10px 30px rgba(62, 43, 33, 0.08);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif; user-select: none; }
+body { background-color: var(--bg-color); color: var(--text-main); overflow-x: hidden; }
+img { max-width: 100%; display: block; object-fit: cover; }
+a { text-decoration: none; color: inherit; cursor: pointer; }
+button { cursor: pointer; font-family: inherit; transition: 0.3s; border: none; }
+
+.en-title { font-family: 'Playfair Display', serif; font-size: 12px; letter-spacing: 2px; color: var(--text-muted); margin-bottom: 8px; text-transform: uppercase; }
+.cn-title { font-size: 28px; font-weight: 600; margin-bottom: 16px; }
+
+/* 导航栏 */
+.navbar { background: rgba(248, 245, 238, 0.95); backdrop-filter: blur(10px); position: fixed; top: 0; left: 0; width: 100%; z-index: 1000; border-bottom: 1px solid var(--border-color); }
+.nav-container { max-width: 1200px; margin: 0 auto; height: 70px; display: flex; justify-content: space-between; align-items: center; padding: 0 20px; }
+.logo { font-size: 22px; font-weight: 700; display: flex; align-items: center; gap: 8px; cursor: pointer; }
+.logo-icon { display: inline-flex; align-items: center; justify-content: center; }
+.logo-icon svg { display: block; }
+.en-logo { font-family: 'Playfair Display', serif; font-size: 16px; font-style: italic; color: var(--text-muted); margin-left: 4px; }
+
+/* 导航链接与搜索框 */
+.nav-links { display: flex; align-items: center; gap: 24px; font-size: 15px; font-weight: 600; }
+.nav-links a { position: relative; padding-bottom: 4px; }
+.nav-links a::after { content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 2px; background: var(--primary); transition: 0.3s; }
+.nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+
+/* 顶部导航的搜索框 */
+.nav-search-wrap {
+    display: flex; align-items: center; background: #F0EAE6; border-radius: 50px;
+    padding: 4px 4px 4px 16px; border: 1px solid transparent; transition: 0.3s; margin-right: 10px;
+}
+.nav-search-wrap:focus-within { background: white; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(163, 74, 40, 0.1); }
+.nav-search-wrap input { border: none; background: transparent; outline: none; font-size: 13px; width: 160px; color: var(--text-main); font-family: inherit; user-select: text; }
+.nav-search-wrap input::placeholder { color: var(--text-muted); }
+.nav-search-wrap button {
+    background: var(--primary); color: white; border: none; border-radius: 50%;
+    width: 32px; height: 32px; display: flex; justify-content: center; align-items: center;
+    cursor: pointer; transition: 0.3s; padding: 0;
+}
+.nav-search-wrap button:hover { background: var(--primary-hover); transform: scale(1.05); }
+
+/* 按钮 */
+.primary-btn { background: var(--primary); color: white; padding: 12px 28px; font-size: 15px; font-weight: 600; border-radius: var(--radius); letter-spacing: 1px; }
+.primary-btn:hover { background: var(--primary-hover); transform: translateY(-2px); box-shadow: var(--shadow); }
+.primary-btn.outline { background: transparent; color: var(--primary); border: 1px solid var(--primary); }
+.primary-btn.outline:hover { background: var(--primary); color: white; }
+.page-container { max-width: 1200px; margin: 0 auto; padding: 100px 20px 60px; }
+
+/* ================= 轮播图 ================= */
+.carousel-section { position: relative; height: 70vh; min-height: 500px; overflow: hidden; background: #EADBCB; }
+.carousel-container { width: 100%; height: 100%; }
+.carousel-track { display: flex; width: 100%; height: 100%; transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1); }
+.carousel-slide { flex: 0 0 100%; width: 100%; height: 100%; position: relative; }
+.carousel-slide img { width: 100%; height: 100%; object-fit: cover; }
+.carousel-overlay { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(248,245,238,0.95) 0%, rgba(248,245,238,0.6) 50%, rgba(248,245,238,0) 100%); }
+.hero-content { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 100%; max-width: 1200px; padding: 0 20px; }
+.hero-content .page-container { padding: 0; }
+.hero-title { font-size: 46px; font-weight: 700; line-height: 1.3; margin: 15px 0 20px; }
+.hero-desc { font-size: 16px; color: var(--text-muted); line-height: 1.6; margin-bottom: 30px; max-width: 500px; }
+
+/* 左右切换按钮与圆点 */
+.carousel-btn { position: absolute; top: 50%; transform: translateY(-50%); width: 50px; height: 50px; background: rgba(255,255,255,0.6); backdrop-filter: blur(5px); color: var(--text-main); border-radius: 50%; font-size: 20px; display: flex; justify-content: center; align-items: center; z-index: 10; transition: 0.3s; }
+.carousel-btn:hover { background: rgba(255,255,255,0.9); box-shadow: var(--shadow); }
+.carousel-btn.prev { left: 30px; }
+.carousel-btn.next { right: 30px; }
+.carousel-dots { position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%); display: flex; gap: 12px; z-index: 10; }
+.dot { width: 12px; height: 12px; border-radius: 50%; background: rgba(62, 43, 33, 0.2); cursor: pointer; transition: 0.3s; }
+.dot.active { background: var(--primary); transform: scale(1.2); }
+
+/* 分类图标 */
+.category-section { padding: 80px 20px; text-align: center; }
+.section-header { margin-bottom: 50px; }
+.icon-grid { display: flex; justify-content: center; gap: 40px; flex-wrap: wrap; }
+.icon-item { display: flex; flex-direction: column; align-items: center; gap: 15px; cursor: pointer; transition: 0.3s; }
+.icon-item:hover { transform: translateY(-10px); }
+.icon-circle { width: 100px; height: 100px; border-radius: 50%; background: #EADBCB; display: flex; justify-content: center; align-items: center; font-size: 44px; box-shadow: inset 0 -5px 15px rgba(0,0,0,0.05); transition: 0.3s; }
+.icon-item:hover .icon-circle { background: #DFD0BD; box-shadow: inset 0 -5px 15px rgba(0,0,0,0.1), 0 10px 20px rgba(163, 74, 40, 0.15); }
+.icon-name { font-size: 18px; font-weight: 600; letter-spacing: 1px; }
+.category-random { margin-top: 50px; display: flex; justify-content: center; }
+
+/* 盲盒区 */
+.blindbox-section { background: #F0E7D8; padding: 100px 20px; }
+.blindbox-container { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; padding-top: 0; padding-bottom: 0; }
+.blindbox-info .desc { color: var(--text-muted); line-height: 1.8; margin-bottom: 30px; font-size: 15px; }
+.blindbox-display { background: white; border: 1px solid var(--border-color); padding: 50px 30px; text-align: center; box-shadow: var(--shadow); position: relative; }
+.blindbox-display::after { content: ''; position: absolute; inset: 10px; border: 1px dashed var(--border-color); pointer-events: none; }
+.box-icon { font-size: 60px; margin-bottom: 20px; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1)); }
+#homeResultName { font-size: 24px; margin-bottom: 10px; }
+#homeResultDesc { color: var(--text-muted); font-size: 14px; }
+.rolling { animation: shake 0.1s infinite; }
+@keyframes shake { 0% { transform: translate(1px, 1px) rotate(0deg); } 10% { transform: translate(-1px, -2px) rotate(-1deg); } 20% { transform: translate(-3px, 0px) rotate(1deg); } 30% { transform: translate(3px, 2px) rotate(0deg); } 40% { transform: translate(1px, -1px) rotate(1deg); } 50% { transform: translate(-1px, 2px) rotate(-1deg); } 60% { transform: translate(-3px, 1px) rotate(0deg); } 70% { transform: translate(3px, 1px) rotate(-1deg); } 80% { transform: translate(-1px, -1px) rotate(1deg); } 90% { transform: translate(1px, 2px) rotate(0deg); } 100% { transform: translate(1px, -2px) rotate(-1deg); } }
+
+/* ================= 页面头部与返回按钮 ================= */
+.page-header { margin-bottom: 40px; display: flex; align-items: center; gap: 20px; }
+.back-btn {
+    background: white; border: 1px solid var(--border-color); padding: 8px 16px;
+    border-radius: 50px; font-size: 14px; color: var(--text-main); font-weight: 600;
+    display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); transition: 0.3s;
+    align-self: flex-start; width: fit-content;
+}
+.back-btn:hover { background: var(--bg-color); border-color: var(--primary); color: var(--primary); transform: translateX(-3px); }
+.back-btn.white {
+    background: rgba(255, 255, 255, 0.2); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.5); color: white; box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+.back-btn.white:hover { background: rgba(255, 255, 255, 0.9); color: var(--primary); border-color: white; }
+
+/* ================= 商铺列表 ================= */
+.merchant-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 30px; }
+.merchant-card-v2 { background: white; border: 1px solid var(--border-color); overflow: hidden; cursor: pointer; transition: 0.3s; box-shadow: var(--shadow); }
+.merchant-card-v2:hover { transform: translateY(-8px); box-shadow: 0 15px 35px rgba(62, 43, 33, 0.15); }
+.merchant-cover { height: 200px; width: 100%; background: #EADBCB; }
+.merchant-info-v2 { padding: 20px; text-align: center; border-top: 1px solid var(--border-color); }
+.merchant-info-v2 h3 { font-size: 20px; margin-bottom: 8px; }
+.merchant-info-v2 p { font-size: 13px; color: var(--text-muted); letter-spacing: 1px; }
+
+/* ================= 商铺详情 ================= */
+.shop-hero { height: 350px; position: relative; }
+.shop-hero img { width: 100%; height: 100%; background: #EADBCB; }
+.shop-hero-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(20, 15, 10, 0.95) 0%, rgba(20, 15, 10, 0.5) 60%, rgba(20, 15, 10, 0.2) 100%);
+    display: flex; flex-direction: column; justify-content: space-between; padding-bottom: 40px;
+}
+.shop-hero-overlay .page-container { padding-top: 100px; padding-bottom: 0; width: 100%; display: flex; flex-direction: column; justify-content: space-between; height: 100%; }
+.shop-title-wrap { color: white; }
+.shop-title-wrap h1 { font-size: 42px; margin-bottom: 10px; letter-spacing: 2px; }
+.shop-title-wrap p { font-size: 16px; opacity: 0.8; }
+
+.toolbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px; border-bottom: 1px solid var(--border-color); padding-bottom: 20px; }
+.price-filter { display: flex; align-items: center; gap: 10px; font-weight: 600; color: var(--text-muted); }
+.price-filter input { width: 80px; padding: 8px; border: 1px solid var(--border-color); background: transparent; font-size: 14px; text-align: center; color: var(--text-main); outline: none; user-select: text; }
+.price-filter input:focus { border-color: var(--primary); }
+.toolbar-right { display: flex; align-items: center; gap: 14px; }
+.sort-select { padding: 8px 12px; border: 1px solid var(--border-color); background: #fff; color: var(--text-main); border-radius: var(--radius); font-size: 14px; outline: none; cursor: pointer; }
+
+/* 数据概览看板 */
+.stat-section { padding: 40px 20px 20px; }
+.stat-cards { display: flex; justify-content: center; gap: 30px; flex-wrap: wrap; margin-bottom: 30px; }
+.stat-card { background: #fff; border: 1px solid var(--border-color); border-radius: var(--radius); box-shadow: var(--shadow); padding: 26px 40px; text-align: center; min-width: 180px; }
+.stat-num { font-size: 32px; font-weight: 700; color: var(--primary); margin-bottom: 6px; }
+.stat-label { font-size: 14px; color: var(--text-muted); letter-spacing: 1px; }
+.stat-cats { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+.stat-cat-tag { background: #F0E7D8; color: var(--text-main); padding: 8px 16px; border-radius: 50px; font-size: 14px; }
+.stat-cat-tag b { color: var(--primary); margin-left: 4px; }
+
+/* 菜品网格 */
+.food-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, 260px);
+    gap: 24px;
+    justify-content: flex-start;
+}
+.food-card-v2 {
+    background: white; border: 1px solid var(--border-color); transition: 0.3s;
+    border-radius: 6px; overflow: hidden; position: relative;
+}
+.food-edit-btn {
+    position: absolute; top: 10px; right: 10px; z-index: 3;
+    width: 32px; height: 32px; border-radius: 50%;
+    background: rgba(255, 255, 255, 0.92); border: 1px solid var(--border-color);
+    display: flex; justify-content: center; align-items: center;
+    font-size: 15px; color: var(--text-main); box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+}
+.food-edit-btn:hover { background: var(--primary); color: white; border-color: var(--primary); }
+.food-del-btn {
+    position: absolute; top: 10px; right: 50px; z-index: 3;
+    width: 32px; height: 32px; border-radius: 50%;
+    background: rgba(255, 255, 255, 0.92); border: 1px solid var(--border-color);
+    display: flex; justify-content: center; align-items: center;
+    font-size: 15px; color: var(--text-main); box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+}
+.food-del-btn:hover { background: #B23A2E; color: white; border-color: #B23A2E; }
+.food-card-v2:hover { box-shadow: var(--shadow); transform: translateY(-5px); border-color: var(--primary); }
+.food-img {
+    height: 180px; width: 100%;
+    object-fit: cover;
+    background: #EADBCB;
+}
+.food-info-v2 { padding: 20px; text-align: center; }
+.food-info-v2 h4 { font-size: 17px; margin-bottom: 12px; font-weight: 600; }
+.food-price-v2 { display: inline-block; background: #F0E7D8; color: var(--primary); padding: 4px 12px; font-size: 16px; font-weight: 700; border-radius: var(--radius); }
+
+/* ================= 弹窗 ================= */
+.modal-overlay { position: fixed; inset: 0; background: rgba(62, 43, 33, 0.7); backdrop-filter: blur(5px); display: flex; justify-content: center; align-items: center; z-index: 2000; }
+.modal-content { background: var(--bg-color); padding: 40px; width: 420px; text-align: center; position: relative; border: 1px solid var(--primary); }
+.modal-content::before { content: ''; position: absolute; inset: 6px; border: 1px dashed var(--border-color); pointer-events: none; }
+.modal-img-wrapper { height: 220px; margin: 20px 0; background: #EADBCB; position: relative; overflow: hidden; display: flex; justify-content: center; align-items: center; }
+.modal-img-wrapper img { width: 100%; height: 100%; object-fit: cover; position: absolute; top: 0; left: 0; z-index: 2; }
+.img-placeholder { font-size: 60px; z-index: 1; opacity: 0.5; }
+.result-modal h3 { font-size: 24px; margin-bottom: 10px; }
+.modal-price { color: var(--primary); font-size: 20px; font-weight: 700; margin-bottom: 30px; }
+.modal-actions { display: flex; gap: 15px; }
+.modal-actions .primary-btn { flex: 1; padding: 12px 0; }
+.form-group { text-align: left; margin-bottom: 20px; }
+.form-group label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 8px; color: var(--text-muted); }
+.form-group input, .form-group select { width: 100%; padding: 12px; border: 1px solid var(--border-color); background: white; outline: none; font-size: 14px; user-select: text; }
+.form-group input:focus, .form-group select:focus { border-color: var(--primary); }
+.edit-img-preview { height: 120px; margin-bottom: 8px; background: #F0EAE6; border: 1px solid var(--border-color); overflow: hidden; display: flex; justify-content: center; align-items: center; }
+.edit-img-preview img { width: 100%; height: 100%; object-fit: cover; }
+.img-file-input { margin-top: 8px; font-size: 13px; color: transparent; }
+.img-file-input::file-selector-button {
+    margin-right: 0; padding: 7px 14px; border: 1px solid var(--primary);
+    background: #fff; color: var(--primary); border-radius: var(--radius);
+    cursor: pointer; font-size: 13px;
+}
+.img-file-input::file-selector-button:hover { background: var(--primary); color: #fff; }
+.toast { position: fixed; bottom: 40px; left: 50%; transform: translateX(-50%) translateY(20px); background: var(--text-main); color: white; padding: 12px 24px; border-radius: var(--radius); opacity: 0; transition: 0.3s; z-index: 2001; font-size: 14px; pointer-events: none; }
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* ================= AI 推荐板块 ================= */
+.ai-float-btn {
+    position: fixed; bottom: 30px; right: 30px; width: 60px; height: 60px;
+    border-radius: 50%; background: var(--primary); color: #fff; font-size: 26px;
+    border: none; box-shadow: var(--shadow); z-index: 1500; cursor: pointer;
+}
+.ai-float-btn:hover { background: var(--primary-hover); transform: translateY(-2px); }
+.ai-chat-box {
+    position: fixed; bottom: 100px; right: 30px; width: 380px; height: 500px;
+    background: var(--card-bg); border: 1px solid var(--border-color);
+    border-radius: var(--radius); box-shadow: var(--shadow); z-index: 1500;
+    display: flex; flex-direction: column; overflow: hidden;
+}
+.chat-header {
+    padding: 14px 18px; background: var(--primary); color: #fff;
+    font-weight: 600; display: flex; justify-content: space-between; align-items: center;
+}
+.chat-close { cursor: pointer; font-size: 22px; line-height: 1; }
+.chat-content { flex: 1; padding: 16px; overflow-y: auto; }
+.chat-msg { margin-bottom: 14px; display: flex; flex-direction: column; }
+.chat-msg.user { align-items: flex-end; }
+.chat-msg.ai { align-items: stretch; }
+.chat-bubble { max-width: 78%; padding: 10px 14px; border-radius: var(--radius); font-size: 14px; line-height: 1.6; }
+.chat-msg.user .chat-bubble { background: var(--primary); color: #fff; }
+.chat-msg.ai .chat-bubble { background: #F0E7D8; color: var(--text-main); }
+.chat-food { margin-top: 10px; background: #fff; border: 1px solid var(--border-color); border-radius: 6px; overflow: hidden; }
+.chat-food img { width: 100%; height: 110px; object-fit: cover; }
+.chat-food-body { padding: 10px 12px; }
+.chat-food-name { font-weight: 600; font-size: 15px; margin-bottom: 4px; }
+.chat-food-meta { font-size: 12px; color: var(--text-muted); }
+.chat-food-price { color: var(--primary); font-weight: 700; margin-top: 4px; }
+.chat-input-area { display: flex; gap: 10px; padding: 12px 14px; border-top: 1px solid var(--border-color); }
+#aiInput { flex: 1; padding: 10px 12px; border: 1px solid var(--border-color); background: #fff; outline: none; font-size: 14px; user-select: text; }
+.chat-send { padding: 10px 18px; background: var(--primary); color: #fff; border: none; border-radius: var(--radius); font-weight: 600; cursor: pointer; }
+.chat-send:hover { background: var(--primary-hover); }
+
+@media (max-width: 900px) {
+    .nav-search-wrap input { width: 120px; }
+    .nav-links { gap: 15px; }
+}
+
+@media (max-width: 768px) {
+    .carousel-section { height: 50vh; }
+    .hero-title { font-size: 30px; }
+    .carousel-btn { display: none; }
+    .blindbox-container { grid-template-columns: 1fr; }
+    .icon-grid { gap: 20px; }
+    .icon-circle { width: 80px; height: 80px; font-size: 36px; }
+    .toolbar { flex-direction: column; gap: 20px; align-items: stretch; }
+    .price-filter { justify-content: center; }
+    .nav-search-wrap { display: none; }
+
+    /* 导航自适应换行 */
+    .nav-container { height: auto; flex-wrap: wrap; gap: 10px; padding: 12px 16px; }
+    .logo { font-size: 18px; }
+    .logo-icon svg { width: 26px; height: 26px; }
+    .nav-links { flex-wrap: wrap; justify-content: flex-end; gap: 12px; font-size: 13px; }
+
+    /* 统计看板 */
+    .stat-cards { gap: 12px; }
+    .stat-card { flex: 1 1 40%; min-width: 0; padding: 18px 12px; }
+    .stat-num { font-size: 24px; }
+    .stat-cats { gap: 8px; }
+    .stat-cat-tag { font-size: 12px; padding: 6px 12px; }
+
+    /* AI 聊天窗铺满窄屏 */
+    .ai-chat-box { width: calc(100% - 24px); right: 12px; bottom: 88px; height: 68vh; }
+    .ai-float-btn { width: 52px; height: 52px; bottom: 20px; right: 20px; font-size: 22px; }
+
+    /* 登录卡片 */
+    .login-card { padding: 28px 22px; }
+}
+
+@media (max-width: 480px) {
+    .hero-title { font-size: 26px; }
+    .stat-card { flex: 1 1 100%; }
+    .merchant-grid { grid-template-columns: 1fr; }
+    .food-grid { grid-template-columns: 1fr; }
+}
+
+/* ================= 登录层（本地演示） ================= */
+.login-overlay {
+    position: fixed; inset: 0; z-index: 3000;
+    background: var(--bg-color);
+    display: flex; justify-content: center; align-items: center;
+    padding: 20px;
+}
+.login-overlay.hide { display: none; }
+.login-card {
+    background: var(--card-bg); border: 1px solid var(--border-color);
+    border-radius: 8px; box-shadow: var(--shadow);
+    padding: 40px 36px; width: 100%; max-width: 380px; text-align: center;
+}
+.login-logo { font-size: 22px; font-weight: 700; color: var(--text-main); margin-bottom: 18px; }
+.login-logo span { font-family: 'Playfair Display', serif; font-style: italic; color: var(--text-muted); font-size: 16px; }
+.login-sub { color: var(--text-muted); font-size: 14px; margin-bottom: 24px; }
+.login-card .form-group { text-align: left; margin-bottom: 16px; }
+.login-card .form-group label { display: block; font-size: 13px; color: var(--text-muted); margin-bottom: 6px; }
+.login-card .form-group input {
+    width: 100%; padding: 10px 12px; border: 1px solid var(--border-color);
+    background: #fff; outline: none; font-size: 14px; user-select: text;
+}
+.login-card .form-group input:focus { border-color: var(--primary); }
+.login-error { color: #B23A2E; font-size: 13px; min-height: 18px; margin-bottom: 8px; text-align: left; }
+.login-btn { width: 100%; margin-top: 6px; }
+.login-tip { margin-top: 18px; font-size: 12px; color: var(--text-muted); }
+.logout-link { color: var(--text-muted) !important; }
+.logout-link:hover { color: var(--primary) !important; }
+
+</style>
+</head>
+<body>
+
+    <!-- 登录层（本地演示） -->
+    <div id="loginOverlay" class="login-overlay">
+        <div class="login-card">
+            <div class="login-logo">🍜 食光机 <span>Gourmet</span></div>
+            <h2 class="cn-title">欢迎回来</h2>
+            <p class="login-sub">登录后探索校园美食</p>
+            <div class="form-group">
+                <label>账号</label>
+                <input type="text" id="loginUser" placeholder="请输入账号" autocomplete="username">
+            </div>
+            <div class="form-group">
+                <label>密码</label>
+                <input type="password" id="loginPass" placeholder="请输入密码" autocomplete="current-password">
+            </div>
+            <p id="loginError" class="login-error"></p>
+            <button class="primary-btn login-btn" id="loginBtn">登 录</button>
+            <p class="login-tip">演示账号：admin　密码：123456</p>
+        </div>
+    </div>
+
+    <!-- 顶部导航 -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo" onclick="switchView('homeView')">
+                <span class="logo-icon">
+                    <svg viewBox="0 0 36 36" width="32" height="32" aria-hidden="true">
+                        <circle cx="18" cy="18" r="17" fill="#F7E6D5"/>
+                        <path d="M13.5 10.5c-1.6 1.6 1.6 2.6 0 4.2" stroke="#C9A089" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+                        <path d="M19.5 9.5c-1.6 1.6 1.6 2.6 0 4.2" stroke="#C9A089" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+                        <path d="M18 13.2c-.9-1.6-3.2-.6-2.3 1 .6 1.1 2.3 2.5 2.3 2.5s1.7-1.4 2.3-2.5c.9-1.6-1.4-2.6-2.3-1z" fill="#E8836B"/>
+                        <path d="M8 19h20a10 10 0 0 1-20 0z" fill="#A34A28"/>
+                        <rect x="7" y="18" width="22" height="3" rx="1.5" fill="#8C3C1E"/>
+                        <circle cx="14.5" cy="22" r="1.1" fill="#fff"/>
+                        <circle cx="21.5" cy="22" r="1.1" fill="#fff"/>
+                        <path d="M15.5 24.3c1.5 1.2 3.5 1.2 5 0" stroke="#fff" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+                    </svg>
+                </span> 食光机 <span class="en-logo">Gourmet</span>
+            </div>
+
+            <div class="nav-links">
+                <div class="nav-search-wrap">
+                    <input type="text" id="navSearchInput" placeholder="搜你想吃的...">
+                    <button onclick="handleNavSearch()">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                    </button>
+                </div>
+
+                <a href="#" onclick="switchView('homeView')" class="active">首页</a>
+                <a href="#" onclick="switchView('merchantView', 'all')">商铺列表</a>
+                <a href="#" id="navAddBtn">添加商铺/美食</a>
+                <a href="#" id="logoutBtn" class="logout-link">退出登录</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ================= 1. 首页 ================= -->
+    <div id="homeView" class="view-section active">
+        <header class="carousel-section">
+            <div class="carousel-container" id="carouselContainer">
+                <div class="carousel-track" id="carouselTrack">
+                    <div class="carousel-slide">
+                        <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=1920&auto=format&fit=crop" alt="美食">
+                        <div class="carousel-overlay"></div>
+                        <div class="hero-content page-container">
+                            <p class="hero-subtitle">FRESH PICKS</p>
+                            <h1 class="hero-title">今天吃什么？<br>告别选择困难</h1>
+                            <p class="hero-desc">精选校园周边美食，每一口都是满满的幸福。让食光机帮你做决定。</p>
+                            <button class="primary-btn" onclick="document.getElementById('blindBoxSection').scrollIntoView({behavior: 'smooth'})">查看今日盲盒</button>
+                        </div>
+                    </div>
+                    <div class="carousel-slide">
+                        <img src="https://images.unsplash.com/photo-1552611052-33e04de081de?q=80&w=1920&auto=format&fit=crop" alt="面食">
+                        <div class="carousel-overlay"></div>
+                        <div class="hero-content page-container">
+                            <p class="hero-subtitle">NOODLES</p>
+                            <h1 class="hero-title">碳水带来的快乐<br>无可替代</h1>
+                            <p class="hero-desc">东区食堂的牛肉拉面，还是西区食堂的麻辣香锅？今天就让命运决定吧。</p>
+                            <button class="primary-btn" onclick="switchView('merchantView', 'canteen1')">去东区食堂看看</button>
+                        </div>
+                    </div>
+                    <div class="carousel-slide">
+                        <img src="https://images.unsplash.com/photo-1564834724105-918b73d1b9e0?q=80&w=1920&auto=format&fit=crop" alt="小吃">
+                        <div class="carousel-overlay"></div>
+                        <div class="hero-content page-container">
+                            <p class="hero-subtitle">STREET FOOD</p>
+                            <h1 class="hero-title">校门口的烟火气<br>最抚凡人心</h1>
+                            <p class="hero-desc">小吃街的烤冷面、炸串、奶茶，总有一款能填满你空虚的胃。</p>
+                            <button class="primary-btn" onclick="switchView('merchantView', 'street')">探索小吃街</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <button class="carousel-btn prev" id="prevBtn">❮</button>
+            <button class="carousel-btn next" id="nextBtn">❯</button>
+            <div class="carousel-dots" id="carouselDots">
+                <div class="dot active" onclick="goToSlide(0)"></div>
+                <div class="dot" onclick="goToSlide(1)"></div>
+                <div class="dot" onclick="goToSlide(2)"></div>
+            </div>
+        </header>
+
+        <section class="category-section page-container">
+            <div class="section-header">
+                <p class="en-title">CATEGORIES</p>
+                <h2 class="cn-title">探索校园美食</h2>
+            </div>
+            <div class="icon-grid" id="homeCategoryGrid"></div>
+            <div class="category-random">
+                <button class="primary-btn outline" id="rollCategoryBtn">🎲 选择困难？随机抽一类</button>
+            </div>
+        </section>
+
+        <section class="stat-section page-container">
+            <div class="section-header">
+                <p class="en-title">OVERVIEW</p>
+                <h2 class="cn-title">数据概览</h2>
+            </div>
+            <div class="stat-cards" id="statCards"></div>
+            <div class="stat-cats" id="statCats"></div>
+        </section>
+
+        <section class="blindbox-section" id="blindBoxSection">
+            <div class="blindbox-container page-container">
+                <div class="blindbox-info">
+                    <p class="en-title">LUCKY BOX</p>
+                    <h2 class="cn-title">今日命运指引</h2>
+                    <p class="desc">不知道吃什么的时候，点击下方按钮，让命运帮你做决定。我们会从全校所有录入的美食中随机抽取一款。</p>
+                    <button class="primary-btn outline" id="rollHomeBtn">✨ 开启全局盲盒</button>
+                </div>
+                <div class="blindbox-display" id="homeBoxDisplay">
+                    <div class="box-inner">
+                        <div class="box-icon">🎁</div>
+                        <h3 id="homeResultName">等待开启...</h3>
+                        <p id="homeResultDesc">点击左侧按钮抽取</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ================= 2. 商铺列表页 ================= -->
+    <div id="merchantView" class="view-section" style="display: none;">
+        <div class="page-container" style="padding-top: 120px;">
+            <div class="page-header">
+                <button class="back-btn" onclick="switchView('homeView')">← 返回首页</button>
+                <h2 class="cn-title" id="merchantListTitle" style="margin-bottom: 0;">商铺推荐</h2>
+            </div>
+            <div class="merchant-grid" id="merchantGrid"></div>
+        </div>
+    </div>
+
+    <!-- ================= 3. 商铺详情页 ================= -->
+    <div id="shopDetailView" class="view-section" style="display: none;">
+        <header class="shop-hero">
+            <img id="detailCover" src="" alt="cover">
+            <div class="shop-hero-overlay">
+                <div class="page-container">
+                    <button class="back-btn white" onclick="switchView('merchantView')">← 返回列表</button>
+                    <div class="shop-title-wrap">
+                        <h1 id="detailName">商铺名称</h1>
+                        <p id="detailDesc">商铺方向描述</p>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="page-container">
+            <div class="toolbar">
+                <div class="price-filter">
+                    <span>💰 价格预算：</span>
+                    <input type="number" id="minPrice" placeholder="最低" min="0">
+                    <span>—</span>
+                    <input type="number" id="maxPrice" placeholder="最高" min="0">
+                    <span>元</span>
+                </div>
+                <div class="toolbar-right">
+                    <select id="sortRule" class="sort-select">
+                        <option value="default">默认排序</option>
+                        <option value="priceAsc">价格从低到高</option>
+                        <option value="priceDesc">价格从高到低</option>
+                    </select>
+                    <button class="primary-btn" id="rollShopBtn">🎲 就在这家抽盲盒</button>
+                </div>
+            </div>
+            <div class="food-grid" id="foodGrid"></div>
+        </div>
+    </div>
+
+    <!-- ================= 弹窗 ================= -->
+    <div id="resultModal" class="modal-overlay" style="display: none;">
+        <div class="modal-content result-modal">
+            <p class="en-title">DESTINY</p>
+            <h2 class="cn-title">命运的选择</h2>
+            <div class="modal-img-wrapper" id="modalResultImg"></div>
+            <h3 id="modalResultName">美食名称</h3>
+            <p id="modalResultPrice" class="modal-price">￥0.00</p>
+            <div class="modal-actions">
+                <button class="primary-btn outline" onclick="closeModal()">再想想</button>
+                <button class="primary-btn" onclick="confirmChoice()">✅ 就吃这个</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="addModal" class="modal-overlay" style="display: none;">
+        <div class="modal-content">
+            <h2 class="cn-title">添加新线索</h2>
+            <div class="form-group">
+                <label>添加类型</label>
+                <select id="addType">
+                    <option value="merchant">添加新商铺</option>
+                    <option value="food">添加新菜品</option>
+                </select>
+            </div>
+            <div id="merchantForm">
+                <div class="form-group">
+                    <label>商铺名称</label>
+                    <input type="text" id="newMerchantName" placeholder="例如：东区食堂麻辣香锅">
+                </div>
+                <div class="form-group">
+                    <label>方向 (如：东区食堂 / 快餐)</label>
+                    <input type="text" id="newMerchantDir" placeholder="例如：快餐">
+                </div>
+                <div class="form-group">
+                    <label>所属分类</label>
+                    <select id="newMerchantCategory">
+                        <option value="canteen1">东区食堂</option>
+                        <option value="canteen2">西区食堂</option>
+                        <option value="street">小吃街</option>
+                        <option value="fastfood">快餐简餐</option>
+                        <option value="noodle">面食粉类</option>
+                        <option value="light">清淡减脂</option>
+                        <option value="breakfast">早餐早点</option>
+                        <option value="bbq">烧烤夜宵</option>
+                        <option value="drink">奶茶饮品</option>
+                    </select>
+                </div>
+            </div>
+            <div id="foodForm" style="display: none;">
+                <div class="form-group">
+                    <label>所属商铺</label>
+                    <select id="foodMerchantSelect"></select>
+                </div>
+                <div class="form-group">
+                    <label>菜品名称</label>
+                    <input type="text" id="newFoodName" placeholder="例如：招牌炸鸡">
+                </div>
+                <div class="form-group">
+                    <label>价格 (￥)</label>
+                    <input type="number" id="newFoodPrice" placeholder="例如：18">
+                </div>
+                <div class="form-group">
+                    <label>一句话描述（可选）</label>
+                    <input type="text" id="newFoodDesc" placeholder="例如：外酥里嫩，满口留香">
+                </div>
+                <div class="form-group">
+                    <label>菜品示意图（图片链接或本地上传，可选）</label>
+                    <div class="edit-img-preview">
+                        <img id="newFoodImgPreview" alt="示意图预览" onerror="this.style.display='none'">
+                    </div>
+                    <input type="text" id="newFoodImg" placeholder="粘贴图片链接，或上传本地图片">
+                    <input type="file" id="newFoodImgFile" accept="image/*" class="img-file-input">
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button class="primary-btn outline" onclick="closeAddModal()">取消</button>
+                <button class="primary-btn" onclick="saveNewItem()">保存提交</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="editModal" class="modal-overlay" style="display: none;">
+        <div class="modal-content">
+            <h2 class="cn-title">编辑菜品</h2>
+            <div class="form-group">
+                <label>菜品名称</label>
+                <input type="text" id="editFoodName" placeholder="菜品名称">
+            </div>
+            <div class="form-group">
+                <label>价格 (￥)</label>
+                <input type="number" id="editFoodPrice" min="0" placeholder="例如：18">
+            </div>
+            <div class="form-group">
+                <label>一句话描述</label>
+                <input type="text" id="editFoodDesc" placeholder="例如：外酥里嫩，满口留香">
+            </div>
+            <div class="form-group">
+                <label>菜品示意图（图片链接或本地上传，可选）</label>
+                <div class="edit-img-preview">
+                    <img id="editFoodImgPreview" alt="示意图预览" onerror="this.style.display='none'">
+                </div>
+                <input type="text" id="editFoodImg" placeholder="粘贴图片链接，或点下方上传本地图片">
+                <input type="file" id="editFoodImgFile" accept="image/*" class="img-file-input">
+            </div>
+            <div class="modal-actions">
+                <button class="primary-btn outline" onclick="closeEditModal()">取消</button>
+                <button class="primary-btn" onclick="saveEditFood()">保存修改</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- AI 美食推荐板块 -->
+    <button id="aiFloatBtn" class="ai-float-btn" title="AI 美食推荐">🤖</button>
+    <div id="aiChatBox" class="ai-chat-box" style="display: none;">
+        <div class="chat-header">
+            <span>🤖 AI 美食推荐</span>
+            <span class="chat-close" id="aiChatClose">×</span>
+        </div>
+        <div class="chat-content" id="aiChatContent"></div>
+        <div class="chat-input-area">
+            <input type="text" id="aiInput" placeholder="例如：想吃辣的 / 便宜点 / 清淡 / 面食 / 随便帮我选">
+            <button class="chat-send" id="aiSendBtn">发送</button>
+        </div>
+    </div>
+
+    <div id="toast" class="toast">操作成功</div>
+    <script>
+// ============ 1. 校园化数据 ============
+const categories = [
+    { id: 'all', name: '全部', icon: '🍽️' },
+    { id: 'canteen1', name: '东区食堂', icon: '🍚' },
+    { id: 'canteen2', name: '西区食堂', icon: '🍳' },
+    { id: 'street', name: '小吃街', icon: '🍢' },
+    { id: 'fastfood', name: '快餐简餐', icon: '🍔' },
+    { id: 'noodle', name: '面食粉类', icon: '🍜' },
+    { id: 'light', name: '清淡减脂', icon: '🥗' },
+    { id: 'breakfast', name: '早餐早点', icon: '🥟' },
+    { id: 'bbq', name: '烧烤夜宵', icon: '🍖' },
+    { id: 'drink', name: '奶茶饮品', icon: '🥤' }
+];
+
+const SEED_MERCHANTS = [
+    { id: 1, name: "东区食堂 · 麻辣香锅", dir: "东区食堂 / 快餐", category: "canteen1", cover: "https://images.unsplash.com/photo-1564834724105-918b73d1b9e0?q=80&w=800&auto=format&fit=crop" },
+    { id: 2, name: "东区食堂 · 兰州拉面", dir: "东区食堂 / 面食", category: "canteen1", cover: "https://images.unsplash.com/photo-1585032226651-759b368d7246?q=80&w=800&auto=format&fit=crop" },
+    { id: 3, name: "西区食堂 · 黄焖鸡米饭", dir: "西区食堂 / 快餐", category: "canteen2", cover: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?q=80&w=800&auto=format&fit=crop" },
+    { id: 4, name: "西区食堂 · 铁板炒饭", dir: "西区食堂 / 快餐", category: "canteen2", cover: "https://images.unsplash.com/photo-1603133872878-684f208fb84b?q=80&w=800&auto=format&fit=crop" },
+    { id: 5, name: "后街 · 烤冷面", dir: "小吃街 / 街边摊", category: "street", cover: "https://images.unsplash.com/photo-1529006557810-274b9b2fc783?q=80&w=800&auto=format&fit=crop" },
+    { id: 6, name: "北门 · 蜜雪冰城", dir: "北门 / 饮品", category: "drink", cover: "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?q=80&w=800&auto=format&fit=crop" },
+    { id: 7, name: "西区食堂 · 轻食窗口", dir: "西区食堂 / 减脂", category: "light", cover: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?q=80&w=800&auto=format&fit=crop" },
+    { id: 8, name: "东区食堂 · 早点铺", dir: "东区食堂 / 早餐", category: "breakfast", cover: "https://images.unsplash.com/photo-1585032226651-759b368d7246?q=80&w=800&auto=format&fit=crop" },
+    { id: 9, name: "后街 · 烧烤摊", dir: "小吃街 / 夜宵", category: "bbq", cover: "https://images.unsplash.com/photo-1529006557810-274b9b2fc783?q=80&w=800&auto=format&fit=crop" }
+];
+
+const SEED_FOODS = [
+    { id: 101, merchantId: 1, name: "招牌麻辣香锅", price: 18, desc: "经典微辣，荤素搭配", img: "https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=600&auto=format&fit=crop" },
+    { id: 102, merchantId: 1, name: "特辣香锅拌面", price: 22, desc: "双倍快乐，碳水管饱", img: "https://images.unsplash.com/photo-1564834724105-918b73d1b9e0?q=80&w=600&auto=format&fit=crop" },
+    { id: 103, merchantId: 1, name: "番茄香锅", price: 18, desc: "酸甜浓郁，不能吃辣首选", img: "https://images.unsplash.com/photo-1585937421612-70a008356fbe?q=80&w=600&auto=format&fit=crop" },
+    { id: 104, merchantId: 1, name: "极品海鲜香锅", price: 35, desc: "大虾鱿鱼，奢华享受", img: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?q=80&w=600&auto=format&fit=crop" },
+    { id: 201, merchantId: 2, name: "红烧牛肉面", price: 16, desc: "大片牛肉，汤底醇厚", img: "https://images.unsplash.com/photo-1585032226651-759b368d7246?q=80&w=600&auto=format&fit=crop" },
+    { id: 202, merchantId: 2, name: "番茄鸡蛋面", price: 12, desc: "汤汁浓郁，家常味道", img: "https://images.unsplash.com/photo-1552611052-33e04de081de?q=80&w=600&auto=format&fit=crop" },
+    { id: 203, merchantId: 2, name: "油泼扯面", price: 14, desc: "热油一泼，香气四溢", img: "https://images.unsplash.com/photo-1585032226651-759b368d7246?q=80&w=600&auto=format&fit=crop" },
+    { id: 204, merchantId: 2, name: "凉拌牛肉面", price: 18, desc: "夏日清爽首选", img: "https://images.unsplash.com/photo-1552611052-33e04de081de?q=80&w=600&auto=format&fit=crop" },
+    { id: 301, merchantId: 3, name: "微辣黄焖鸡", price: 20, desc: "肉嫩多汁，下饭神器", img: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?q=80&w=600&auto=format&fit=crop" },
+    { id: 302, merchantId: 3, name: "黄焖排骨", price: 25, desc: "骨香肉烂，回味无穷", img: "https://images.unsplash.com/photo-1565557623262-b51c2513a641?q=80&w=600&auto=format&fit=crop" },
+    { id: 303, merchantId: 3, name: "黄焖猪蹄", price: 28, desc: "满满胶原蛋白", img: "https://images.unsplash.com/photo-1565557623262-b51c2513a641?q=80&w=600&auto=format&fit=crop" },
+    { id: 401, merchantId: 4, name: "铁板黑椒牛肉炒饭", price: 15, desc: "粒粒分明，铁板焦香", img: "https://images.unsplash.com/photo-1603133872878-684f208fb84b?q=80&w=600&auto=format&fit=crop" },
+    { id: 402, merchantId: 4, name: "培根火腿炒饭", price: 13, desc: "经典美味，绝不踩雷", img: "https://images.unsplash.com/photo-1590301157890-4810ed352733?q=80&w=600&auto=format&fit=crop" },
+    { id: 403, merchantId: 4, name: "扬州炒饭", price: 12, desc: "配料丰富，清淡适口", img: "https://images.unsplash.com/photo-1603133872878-684f208fb84b?q=80&w=600&auto=format&fit=crop" },
+    { id: 501, merchantId: 5, name: "豪华加肠烤冷面", price: 10, desc: "双蛋双肠，酸甜可口", img: "https://images.unsplash.com/photo-1529006557810-274b9b2fc783?q=80&w=600&auto=format&fit=crop" },
+    { id: 502, merchantId: 5, name: "经典烤冷面", price: 7, desc: "便宜管饱，夜宵必吃", img: "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?q=80&w=600&auto=format&fit=crop" },
+    { id: 503, merchantId: 5, name: "火鸡面烤冷面", price: 15, desc: "变态辣挑战，敢来吗", img: "https://images.unsplash.com/photo-1564834724105-918b73d1b9e0?q=80&w=600&auto=format&fit=crop" },
+    { id: 601, merchantId: 6, name: "冰鲜柠檬水", price: 4, desc: "清爽解腻，永远的神", img: "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?q=80&w=600&auto=format&fit=crop" },
+    { id: 602, merchantId: 6, name: "珍珠奶茶", price: 7, desc: "Q弹珍珠，经典口味", img: "https://images.unsplash.com/photo-1558857563-b371033873b8?q=80&w=600&auto=format&fit=crop" },
+    { id: 603, merchantId: 6, name: "摇摇奶昔", price: 9, desc: "浓郁奶香，摇出快乐", img: "https://images.unsplash.com/photo-1553530666-ba11a7da3888?q=80&w=600&auto=format&fit=crop" },
+    { id: 701, merchantId: 7, name: "鸡胸蔬菜沙拉", price: 14, desc: "低脂高蛋白，清爽饱腹", img: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?q=80&w=600&auto=format&fit=crop" },
+    { id: 702, merchantId: 7, name: "清蒸时蔬拼盘", price: 12, desc: "少油少盐，家常清淡", img: "https://images.unsplash.com/photo-1585937421612-70a008356fbe?q=80&w=600&auto=format&fit=crop" },
+    { id: 703, merchantId: 7, name: "番茄菌菇汤", price: 10, desc: "鲜酸开胃，暖胃不腻", img: "https://images.unsplash.com/photo-1552611052-33e04de081de?q=80&w=600&auto=format&fit=crop" },
+    { id: 801, merchantId: 8, name: "鲜肉蒸饺", price: 8, desc: "皮薄馅足，热乎管饱", img: "https://images.unsplash.com/photo-1585032226651-759b368d7246?q=80&w=600&auto=format&fit=crop" },
+    { id: 802, merchantId: 8, name: "酱香葱油饼", price: 6, desc: "外酥里软，咸香酥脆", img: "https://images.unsplash.com/photo-1564834724105-918b73d1b9e0?q=80&w=600&auto=format&fit=crop" },
+    { id: 803, merchantId: 8, name: "皮蛋瘦肉粥", price: 7, desc: "温润养胃，清晨一碗", img: "https://images.unsplash.com/photo-1552611052-33e04de081de?q=80&w=600&auto=format&fit=crop" },
+    { id: 901, merchantId: 9, name: "烤羊肉串", price: 15, desc: "炭火现烤，香辣入味", img: "https://images.unsplash.com/photo-1564834724105-918b73d1b9e0?q=80&w=600&auto=format&fit=crop" },
+    { id: 902, merchantId: 9, name: "蒜香烤茄子", price: 10, desc: "蒜香绵软，夜宵搭档", img: "https://images.unsplash.com/photo-1529006557810-274b9b2fc783?q=80&w=600&auto=format&fit=crop" },
+    { id: 903, merchantId: 9, name: "烤火腿肠", price: 6, desc: "焦香爆汁，解馋小串", img: "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?q=80&w=600&auto=format&fit=crop" }
+];
+
+const LS_M = 'sg_merchants';
+const LS_F = 'sg_foods';
+function loadMerchants() {
+    try { const raw = localStorage.getItem(LS_M); if (raw) return JSON.parse(raw); } catch (e) {}
+    return SEED_MERCHANTS.map(m => ({ ...m }));
+}
+function loadFoods() {
+    try { const raw = localStorage.getItem(LS_F); if (raw) return JSON.parse(raw); } catch (e) {}
+    return SEED_FOODS.map(f => ({ ...f }));
+}
+let merchants = loadMerchants();
+let foods = loadFoods();
+function saveMerchants() { try { localStorage.setItem(LS_M, JSON.stringify(merchants)); } catch (e) {} }
+function saveFoods() { try { localStorage.setItem(LS_F, JSON.stringify(foods)); } catch (e) {} }
+
+let currentCategory = 'all';
+let currentMerchant = null;
+let isRolling = false;
+let selectedFood = null;
+let currentSearchKeyword = '';
+
+// ============ 2. 通用提示 ============
+let toastTimer = null;
+function showToast(msg) {
+    const toast = document.getElementById('toast');
+    toast.innerText = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+}
+
+// ============ 3. 轮播图控制 ============
+let currentSlide = 0;
+const totalSlides = 3;
+const track = document.getElementById('carouselTrack');
+const dots = document.querySelectorAll('.dot');
+let autoSlideInterval;
+
+window.goToSlide = function(index) {
+    currentSlide = (index + totalSlides) % totalSlides;
+    track.style.transform = `translateX(-${currentSlide * 100}%)`;
+    dots.forEach(dot => dot.classList.remove('active'));
+    if (dots[currentSlide]) dots[currentSlide].classList.add('active');
+};
+
+document.getElementById('nextBtn').onclick = () => { goToSlide(currentSlide + 1); resetAutoSlide(); };
+document.getElementById('prevBtn').onclick = () => { goToSlide(currentSlide - 1); resetAutoSlide(); };
+
+function startAutoSlide() {
+    autoSlideInterval = setInterval(() => goToSlide(currentSlide + 1), 4000);
+}
+function resetAutoSlide() {
+    clearInterval(autoSlideInterval);
+    startAutoSlide();
+}
+document.getElementById('carouselContainer').onmouseenter = () => clearInterval(autoSlideInterval);
+document.getElementById('carouselContainer').onmouseleave = startAutoSlide;
+
+// ============ 4. 视图切换 ============
+window.switchView = function(viewId, categoryId = null) {
+    document.querySelectorAll('.view-section').forEach(el => el.style.display = 'none');
+
+    if (viewId === 'homeView') {
+        document.getElementById('homeView').style.display = 'block';
+        currentSearchKeyword = '';
+        document.getElementById('navSearchInput').value = '';
+    } else if (viewId === 'merchantView') {
+        document.getElementById('merchantView').style.display = 'block';
+        if (categoryId) {
+            currentCategory = categoryId;
+            currentSearchKeyword = '';
+        }
+        renderMerchantList();
+    } else if (viewId === 'shopDetailView') {
+        document.getElementById('shopDetailView').style.display = 'block';
+    }
+    window.scrollTo(0, 0);
+};
+
+// ============ 5. 首页渲染 ============
+function renderStats() {
+    const cards = document.getElementById('statCards');
+    const cats = document.getElementById('statCats');
+    const totalFood = foods.length;
+    const totalMerchant = merchants.length;
+    const avg = totalFood ? (foods.reduce((s, f) => s + Number(f.price), 0) / totalFood).toFixed(1) : '0';
+    cards.innerHTML = `
+        <div class="stat-card"><div class="stat-num">${totalFood}</div><div class="stat-label">菜品总数</div></div>
+        <div class="stat-card"><div class="stat-num">${totalMerchant}</div><div class="stat-label">商铺总数</div></div>
+        <div class="stat-card"><div class="stat-num">￥${avg}</div><div class="stat-label">平均价格</div></div>`;
+    cats.innerHTML = categories.filter(c => c.id !== 'all').map(c => {
+        const cnt = foods.filter(f => {
+            const m = merchants.find(x => x.id === f.merchantId);
+            return m && m.category === c.id;
+        }).length;
+        return `<span class="stat-cat-tag">${c.icon} ${c.name}<b>${cnt}</b></span>`;
+    }).join('');
+}
+
+function initHome() {
+    startAutoSlide();
+    const grid = document.getElementById('homeCategoryGrid');
+    grid.innerHTML = categories.filter(c => c.id !== 'all').map(c => `
+        <div class="icon-item" onclick="switchView('merchantView', '${c.id}')">
+            <div class="icon-circle">${c.icon}</div>
+            <div class="icon-name">${c.name}</div>
+        </div>
+    `).join('');
+
+    document.getElementById('rollHomeBtn').onclick = () => rollBlindBox(foods, 'homeBoxDisplay', 'homeResultName', 'homeResultDesc', true);
+    document.getElementById('rollCategoryBtn').onclick = () => {
+        const pool = categories.filter(c => c.id !== 'all');
+        const cat = pool[Math.floor(Math.random() * pool.length)];
+        showToast(`为你抽到：${cat.icon} ${cat.name}`);
+        switchView('merchantView', cat.id);
+    };
+
+    renderStats();
+}
+
+// ============ 6. 商铺列表渲染 ============
+function renderMerchantList() {
+    const title = document.getElementById('merchantListTitle');
+
+    if (currentSearchKeyword) {
+        const matchedMerchants = merchants.filter(m => {
+            const matchName = m.name.includes(currentSearchKeyword) || m.dir.includes(currentSearchKeyword);
+            const hasFood = foods.some(f => f.merchantId === m.id && f.name.includes(currentSearchKeyword));
+            return matchName || hasFood;
+        });
+
+        title.innerText = `搜索 "${currentSearchKeyword}" 的结果`;
+
+        if (matchedMerchants.length === 0) {
+            document.getElementById('merchantGrid').innerHTML = `<p style="grid-column: 1/-1; text-align: center; color: #8A7B72; padding: 40px 0;">没有找到相关商铺或美食哦~</p>`;
+            return;
+        }
+
+        document.getElementById('merchantGrid').innerHTML = matchedMerchants.map(m => `
+            <div class="merchant-card-v2" onclick="openShopDetail(${m.id})">
+                <img src="${m.cover}" class="merchant-cover" alt="${m.name}" onerror="this.style.display='none'">
+                <div class="merchant-info-v2">
+                    <h3>${m.name}</h3>
+                    <p>${m.dir}</p>
+                </div>
+            </div>
+        `).join('');
+        return;
+    }
+
+    const catName = categories.find(c => c.id === currentCategory)?.name || '推荐';
+    title.innerText = catName + ' 商铺';
+    const filtered = merchants.filter(m => currentCategory === 'all' || m.category === currentCategory);
+    document.getElementById('merchantGrid').innerHTML = filtered.map(m => `
+        <div class="merchant-card-v2" onclick="openShopDetail(${m.id})">
+            <img src="${m.cover}" class="merchant-cover" alt="${m.name}" onerror="this.style.display='none'">
+            <div class="merchant-info-v2">
+                <h3>${m.name}</h3>
+                <p>${m.dir}</p>
+            </div>
+        </div>
+    `).join('');
+}
+
+// ============ 7. 详情页渲染 ============
+window.openShopDetail = function(id) {
+    currentMerchant = merchants.find(m => m.id === id);
+    switchView('shopDetailView');
+
+    document.getElementById('detailCover').src = currentMerchant.cover;
+    document.getElementById('detailName').innerText = currentMerchant.name;
+    document.getElementById('detailDesc').innerText = currentMerchant.dir;
+
+    document.getElementById('minPrice').value = '';
+    document.getElementById('maxPrice').value = '';
+    renderFoods();
+};
+
+function renderFoods() {
+    const min = parseFloat(document.getElementById('minPrice').value) || 0;
+    const max = parseFloat(document.getElementById('maxPrice').value) || Infinity;
+
+    let filtered = foods.filter(f => f.merchantId === currentMerchant.id);
+
+    if (currentSearchKeyword) {
+        filtered = filtered.filter(f => f.name.includes(currentSearchKeyword) || f.desc.includes(currentSearchKeyword));
+    }
+
+    filtered = filtered.filter(f => f.price >= min && f.price <= max);
+
+    const rule = document.getElementById('sortRule').value;
+    if (rule === 'priceAsc') filtered.sort((a, b) => a.price - b.price);
+    if (rule === 'priceDesc') filtered.sort((a, b) => b.price - a.price);
+
+    const grid = document.getElementById('foodGrid');
+
+    if (filtered.length === 0) {
+        grid.innerHTML = '<p style="grid-column: 1/-1; text-align: center; color: #8A7B72; padding: 40px 0;">没有符合条件的菜品哦~</p>';
+        return;
+    }
+
+    grid.innerHTML = filtered.map(f => `
+        <div class="food-card-v2">
+            <button class="food-edit-btn" title="编辑菜品" onclick="openEditFood(${f.id})">✏️</button>
+            <button class="food-del-btn" title="删除菜品" onclick="deleteFood(${f.id})">🗑</button>
+            <img src="${f.img}" class="food-img" alt="${f.name}" onerror="this.style.display='none'">
+            <div class="food-info-v2">
+                <h4>${f.name}</h4>
+                <p style="font-size:12px; color:#8A7B72; margin-bottom:10px;">${f.desc}</p>
+                <span class="food-price-v2">￥${f.price}</span>
+            </div>
+        </div>
+    `).join('');
+}
+
+document.getElementById('minPrice').addEventListener('input', renderFoods);
+document.getElementById('maxPrice').addEventListener('input', renderFoods);
+document.getElementById('sortRule').addEventListener('change', renderFoods);
+
+document.getElementById('rollShopBtn').onclick = () => {
+    const min = parseFloat(document.getElementById('minPrice').value) || 0;
+    const max = parseFloat(document.getElementById('maxPrice').value) || Infinity;
+    let pool = foods.filter(f => f.merchantId === currentMerchant.id && f.price >= min && f.price <= max);
+
+    if (currentSearchKeyword) {
+        pool = pool.filter(f => f.name.includes(currentSearchKeyword) || f.desc.includes(currentSearchKeyword));
+    }
+
+    if (pool.length === 0) return showToast("当前条件下没有美食可抽！");
+    rollBlindBox(pool, 'modalResultImg', 'modalResultName', 'modalResultPrice', false);
+};
+
+// ============ 8. 盲盒逻辑 ============
+let rollTimer = null;
+
+function rollBlindBox(pool, imgId, nameId, descId, isHome) {
+    if (isRolling) return;
+    if (!pool || pool.length === 0) {
+        showToast("当前条件下没有可抽取的美食！");
+        return;
+    }
+    isRolling = true;
+
+    if (isHome) {
+        document.getElementById('homeBoxDisplay').classList.add('rolling');
+    } else {
+        document.getElementById('resultModal').style.display = 'flex';
+        document.getElementById('modalResultImg').innerHTML = `<div class="img-placeholder rolling">🎁</div>`;
+        document.getElementById('modalResultPrice').innerText = "￥ --";
+    }
+
+    let count = 0;
+    clearInterval(rollTimer);
+    rollTimer = setInterval(() => {
+        const temp = pool[Math.floor(Math.random() * pool.length)];
+
+        if (isHome) {
+            document.getElementById('homeResultName').innerText = temp.name;
+            document.getElementById('homeResultDesc').innerText = `￥${temp.price} · ${temp.desc}`;
+        } else {
+            document.getElementById('modalResultName').innerText = temp.name;
+            document.getElementById('modalResultPrice').innerText = `￥${temp.price}`;
+        }
+
+        count++;
+        if (count > 15) {
+            clearInterval(rollTimer);
+            isRolling = false;
+            selectedFood = temp;
+
+            if (isHome) {
+                document.getElementById('homeBoxDisplay').classList.remove('rolling');
+            } else {
+                document.getElementById('modalResultImg').innerHTML = `
+                    <div class="img-placeholder">🍽️</div>
+                    <img src="${temp.img}" onerror="this.style.display='none'">
+                `;
+            }
+        }
+    }, 80);
+}
+
+window.confirmChoice = function() {
+    closeModal();
+    if (selectedFood) showToast(`记录成功：今天吃 ${selectedFood.name}`);
+};
+
+window.closeModal = function() {
+    document.getElementById('resultModal').style.display = 'none';
+};
+
+// ============ 9. 添加数据弹窗 ============
+const addModal = document.getElementById('addModal');
+document.getElementById('navAddBtn').onclick = (e) => {
+    e.preventDefault();
+    addModal.style.display = 'flex';
+    document.getElementById('foodMerchantSelect').innerHTML = merchants.map(m => `<option value="${m.id}">${m.name}</option>`).join('');
+};
+window.closeAddModal = () => addModal.style.display = 'none';
+
+document.getElementById('addType').onchange = (e) => {
+    const isM = e.target.value === 'merchant';
+    document.getElementById('merchantForm').style.display = isM ? 'block' : 'none';
+    document.getElementById('foodForm').style.display = isM ? 'none' : 'block';
+};
+
+window.saveNewItem = function() {
+    const type = document.getElementById('addType').value;
+    const defCover = "https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=600&auto=format&fit=crop";
+
+    if (type === 'merchant') {
+        const name = document.getElementById('newMerchantName').value.trim();
+        const dir = document.getElementById('newMerchantDir').value.trim();
+        const category = document.getElementById('newMerchantCategory').value;
+        if (!name || !dir) return showToast("请填写完整信息");
+        merchants.push({ id: Date.now(), name, dir, category, cover: defCover });
+        saveMerchants();
+        showToast("商铺添加成功");
+    } else {
+        const mId = parseInt(document.getElementById('foodMerchantSelect').value);
+        const name = document.getElementById('newFoodName').value.trim();
+        const price = parseFloat(document.getElementById('newFoodPrice').value);
+        const desc = document.getElementById('newFoodDesc').value.trim() || "新品尝鲜";
+        const img = document.getElementById('newFoodImg').value.trim() || defCover;
+        if (!name || isNaN(price)) return showToast("请填写完整信息");
+        foods.push({ id: Date.now(), merchantId: mId, name, price, desc, img });
+        saveFoods();
+        if (currentMerchant && currentMerchant.id === mId) renderFoods();
+        showToast("菜品添加成功");
+    }
+
+    renderStats();
+    closeAddModal();
+    document.getElementById('newMerchantName').value = '';
+    document.getElementById('newMerchantDir').value = '';
+    document.getElementById('newFoodName').value = '';
+    document.getElementById('newFoodPrice').value = '';
+    document.getElementById('newFoodDesc').value = '';
+    document.getElementById('newFoodImg').value = '';
+    document.getElementById('newFoodImgFile').value = '';
+    const nPrev = document.getElementById('newFoodImgPreview');
+    nPrev.style.display = 'none'; nPrev.src = '';
+};
+
+// ============ 9.5 菜品编辑 ============
+let editingFood = null;
+
+function readImageFile(file, cb) {
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = e => {
+        const img = new Image();
+        img.onload = () => {
+            const maxW = 600;
+            let w = img.width, h = img.height;
+            if (w > maxW) { h = h * maxW / w; w = maxW; }
+            const canvas = document.createElement('canvas');
+            canvas.width = w; canvas.height = h;
+            canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+            cb(canvas.toDataURL('image/jpeg', 0.82));
+        };
+        img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+}
+
+const editFoodImgFile = document.getElementById('editFoodImgFile');
+editFoodImgFile.onchange = () => {
+    readImageFile(editFoodImgFile.files[0], url => {
+        document.getElementById('editFoodImg').value = url;
+        const preview = document.getElementById('editFoodImgPreview');
+        preview.style.display = 'block';
+        preview.src = url;
+    });
+};
+
+const newFoodImgFile = document.getElementById('newFoodImgFile');
+newFoodImgFile.onchange = () => {
+    readImageFile(newFoodImgFile.files[0], url => {
+        document.getElementById('newFoodImg').value = url;
+        const preview = document.getElementById('newFoodImgPreview');
+        preview.style.display = 'block';
+        preview.src = url;
+    });
+};
+
+window.deleteFood = function(id) {
+    const food = foods.find(f => f.id === id);
+    if (!food) return;
+    if (!confirm(`确定要删除「${food.name}」吗？删除后不可恢复。`)) return;
+    foods = foods.filter(f => f.id !== id);
+    saveFoods();
+    renderFoods();
+    renderStats();
+    showToast(`已删除：${food.name}`);
+};
+
+window.openEditFood = function(id) {
+    editingFood = foods.find(f => f.id === id);
+    if (!editingFood) return;
+    document.getElementById('editFoodName').value = editingFood.name;
+    document.getElementById('editFoodPrice').value = editingFood.price;
+    document.getElementById('editFoodDesc').value = editingFood.desc;
+    const imgInput = document.getElementById('editFoodImg');
+    const preview = document.getElementById('editFoodImgPreview');
+    imgInput.value = editingFood.img || '';
+    preview.style.display = editingFood.img ? 'block' : 'none';
+    preview.src = editingFood.img || '';
+    imgInput.oninput = () => {
+        const v = imgInput.value.trim();
+        preview.style.display = v ? 'block' : 'none';
+        preview.src = v || '';
+    };
+    document.getElementById('editModal').style.display = 'flex';
+};
+
+window.closeEditModal = function() {
+    document.getElementById('editModal').style.display = 'none';
+    editingFood = null;
+};
+
+window.saveEditFood = function() {
+    if (!editingFood) return;
+    const name = document.getElementById('editFoodName').value.trim();
+    const price = parseFloat(document.getElementById('editFoodPrice').value);
+    const desc = document.getElementById('editFoodDesc').value.trim() || editingFood.desc;
+    const imgUrl = document.getElementById('editFoodImg').value.trim();
+    if (!name || isNaN(price) || price < 0) return showToast("请填写完整且有效的信息");
+    editingFood.name = name;
+    editingFood.price = price;
+    editingFood.desc = desc;
+    if (imgUrl) editingFood.img = imgUrl;
+    saveFoods();
+    renderStats();
+    closeEditModal();
+    renderFoods();
+    showToast("菜品已更新");
+};
+
+// ============ 10. 导航栏精准搜索 ============
+window.handleNavSearch = function() {
+    const keyword = document.getElementById('navSearchInput').value.trim();
+    if (!keyword) return showToast("请输入你想吃的美食！");
+
+    currentSearchKeyword = keyword;
+    switchView('merchantView');
+    const hasResult = merchants.some(m =>
+        m.name.includes(keyword) || m.dir.includes(keyword) ||
+        foods.some(f => f.merchantId === m.id && f.name.includes(keyword))
+    );
+    showToast(hasResult ? "已为您筛选出相关结果" : "没有找到相关美食，可先去添加");
+};
+
+document.getElementById('navSearchInput').addEventListener('keyup', function(e) {
+    if (e.key === 'Enter') handleNavSearch();
+});
+
+// ============ 11. AI 美食推荐 ============
+const aiFloatBtn = document.getElementById('aiFloatBtn');
+const aiChatBox = document.getElementById('aiChatBox');
+const aiChatContent = document.getElementById('aiChatContent');
+const aiInput = document.getElementById('aiInput');
+const aiSendBtn = document.getElementById('aiSendBtn');
+let aiGreeted = false;
+
+function aiMerchantOf(mid) { return merchants.find(m => m.id === mid); }
+
+function aiMatch(text) {
+    const t = text.toLowerCase();
+    const pool = foods.map(f => ({ food: f, merchant: aiMerchantOf(f.merchantId) }));
+
+    if (t.includes('随便') || t.includes('随机') || t.includes('帮我选') || t.includes('不知道')) {
+        const shuffled = [...pool].sort(() => Math.random() - 0.5);
+        return { list: shuffled.slice(0, 3), reply: '交给命运，先给你挑了这几款：' };
+    }
+    if (t.includes('东区')) {
+        return { list: pool.filter(x => x.merchant && x.merchant.category === 'canteen1').slice(0, 4), reply: '按“东区食堂”为你匹配：' };
+    }
+    if (t.includes('西区')) {
+        return { list: pool.filter(x => x.merchant && x.merchant.category === 'canteen2').slice(0, 4), reply: '按“西区食堂”为你匹配：' };
+    }
+    if (t.includes('辣') || t.includes('重口') || t.includes('过瘾')) {
+        return { list: pool.filter(x => (x.food.desc + x.food.name).includes('辣')).slice(0, 4), reply: '按“辣/重口”为你匹配：' };
+    }
+    if (t.includes('便宜') || t.includes('实惠') || t.includes('不贵') || t.includes('平价')) {
+        return { list: pool.filter(x => x.food.price <= 12).slice(0, 4), reply: '按“平价实惠”为你匹配：' };
+    }
+    if (t.includes('面') || t.includes('粉') || t.includes('面食')) {
+        return { list: pool.filter(x => (x.food.desc + x.food.name).includes('面') || (x.food.desc + x.food.name).includes('粉')).slice(0, 4), reply: '按“面食粉类”为你匹配：' };
+    }
+    if (t.includes('清淡') || t.includes('不辣') || t.includes('减脂') || t.includes('健康')) {
+        return { list: pool.filter(x => x.merchant && x.merchant.category === 'light').slice(0, 4), reply: '按“清淡减脂”为你匹配：' };
+    }
+    if (t.includes('早餐') || t.includes('早点') || t.includes('粥') || t.includes('饺子') || t.includes('包子')) {
+        return { list: pool.filter(x => x.merchant && x.merchant.category === 'breakfast').slice(0, 4), reply: '按“早餐早点”为你匹配：' };
+    }
+    if (t.includes('烧烤') || t.includes('夜宵') || t.includes('烤串') || t.includes('撸串')) {
+        return { list: pool.filter(x => x.merchant && x.merchant.category === 'bbq').slice(0, 4), reply: '按“烧烤夜宵”为你匹配：' };
+    }
+    if (t.includes('奶茶') || t.includes('饮品') || t.includes('喝') || t.includes('奶')) {
+        return { list: pool.filter(x => x.merchant && x.merchant.category === 'drink').slice(0, 4), reply: '按“奶茶饮品”为你匹配：' };
+    }
+    if (t.includes('饭') || t.includes('快餐') || t.includes('正餐')) {
+        return { list: pool.filter(x => x.merchant && ['fastfood', 'canteen1', 'canteen2'].includes(x.merchant.category)).slice(0, 4), reply: '按“正餐快餐”为你匹配：' };
+    }
+    const shuffled = [...pool].sort(() => Math.random() - 0.5);
+    return { list: shuffled.slice(0, 3), reply: '没太听懂你的口味，先随便推荐几款：' };
+}
+
+function aiAddMsg(type, text, list = []) {
+    const wrap = document.createElement('div');
+    wrap.className = 'chat-msg ' + type;
+    const bubble = document.createElement('div');
+    bubble.className = 'chat-bubble';
+    bubble.innerText = text;
+    wrap.appendChild(bubble);
+
+    list.forEach(x => {
+        const card = document.createElement('div');
+        card.className = 'chat-food';
+        card.innerHTML = `
+            <img src="${x.food.img}" onerror="this.style.display='none'">
+            <div class="chat-food-body">
+                <div class="chat-food-name">${x.food.name}</div>
+                <div class="chat-food-meta">${x.merchant ? x.merchant.name : ''} · ${x.food.desc}</div>
+                <div class="chat-food-price">￥${x.food.price}</div>
+            </div>`;
+        wrap.appendChild(card);
+    });
+    aiChatContent.appendChild(wrap);
+    aiChatContent.scrollTop = aiChatContent.scrollHeight;
+}
+
+function aiOpenChat() {
+    aiChatBox.style.display = 'flex';
+    if (!aiGreeted) {
+        aiGreeted = true;
+        aiAddMsg('ai', '你好呀，我是美食推荐助手。告诉我你的口味（辣、便宜、清淡、面食、奶茶），或者直接说“随便帮我选”。');
+    }
+}
+
+aiFloatBtn.onclick = () => {
+    if (aiChatBox.style.display === 'none') aiOpenChat();
+    else aiChatBox.style.display = 'none';
+};
+document.getElementById('aiChatClose').onclick = () => { aiChatBox.style.display = 'none'; };
+
+function aiSend() {
+    const text = aiInput.value.trim();
+    if (!text) return;
+    aiAddMsg('user', text);
+    aiInput.value = '';
+    const result = aiMatch(text);
+    const reply = result.list.length ? result.reply : '暂时没有匹配到符合条件的菜品，可以换个口味词试试，或者说“随便帮我选”。';
+    setTimeout(() => aiAddMsg('ai', reply, result.list), 300);
+}
+aiSendBtn.onclick = aiSend;
+aiInput.addEventListener('keydown', e => { if (e.key === 'Enter') aiSend(); });
+
+// ============ 12. 本地演示登录 ============
+const DEMO_ACCOUNT = { user: 'admin', pass: '123456' };
+const LS_LOGIN = 'sg_logged_in';
+const loginOverlay = document.getElementById('loginOverlay');
+const loginError = document.getElementById('loginError');
+
+function hideLogin() { loginOverlay.classList.add('hide'); }
+function showLogin() { loginOverlay.classList.remove('hide'); }
+
+function checkLogin() {
+    try { if (localStorage.getItem(LS_LOGIN) === '1') hideLogin(); } catch (e) {}
+}
+
+function doLogin() {
+    const u = document.getElementById('loginUser').value.trim();
+    const p = document.getElementById('loginPass').value.trim();
+    if (u === DEMO_ACCOUNT.user && p === DEMO_ACCOUNT.pass) {
+        try { localStorage.setItem(LS_LOGIN, '1'); } catch (e) {}
+        loginError.innerText = '';
+        hideLogin();
+        showToast('登录成功，欢迎回来');
+    } else {
+        loginError.innerText = '账号或密码错误，请重试';
+    }
+}
+
+document.getElementById('loginBtn').onclick = doLogin;
+document.getElementById('loginUser').addEventListener('keydown', e => { if (e.key === 'Enter') doLogin(); });
+document.getElementById('loginPass').addEventListener('keydown', e => { if (e.key === 'Enter') doLogin(); });
+
+document.getElementById('logoutBtn').onclick = () => {
+    try { localStorage.removeItem(LS_LOGIN); } catch (e) {}
+    document.getElementById('loginUser').value = '';
+    document.getElementById('loginPass').value = '';
+    loginError.innerText = '';
+    showLogin();
+};
+
+checkLogin();
+
+// 启动
+initHome();
+
+</script>
+</body>
+</html>
