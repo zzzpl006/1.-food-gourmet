@@ -199,8 +199,8 @@ button { cursor: pointer; font-family: inherit; transition: 0.3s; border: none; 
 .food-price-v2 { display: inline-block; background: #F0E7D8; color: var(--primary); padding: 4px 12px; font-size: 16px; font-weight: 700; border-radius: var(--radius); }
 
 /* ================= 弹窗 ================= */
-.modal-overlay { position: fixed; inset: 0; background: rgba(62, 43, 33, 0.7); backdrop-filter: blur(5px); display: flex; justify-content: center; align-items: center; z-index: 2000; }
-.modal-content { background: var(--bg-color); padding: 40px; width: 420px; text-align: center; position: relative; border: 1px solid var(--primary); }
+.modal-overlay { position: fixed; inset: 0; background: rgba(62, 43, 33, 0.7); backdrop-filter: blur(5px); display: flex; align-items: flex-start; justify-content: center; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 16px 0; z-index: 2000; }
+.modal-content { background: var(--bg-color); padding: 40px; width: 420px; max-width: calc(100% - 32px); text-align: center; position: relative; border: 1px solid var(--primary); margin: auto; }
 .modal-content::before { content: ''; position: absolute; inset: 6px; border: 1px dashed var(--border-color); pointer-events: none; }
 .modal-img-wrapper { height: 220px; margin: 20px 0; background: #EADBCB; position: relative; overflow: hidden; display: flex; justify-content: center; align-items: center; }
 .modal-img-wrapper img { width: 100%; height: 100%; object-fit: cover; position: absolute; top: 0; left: 0; z-index: 2; }
@@ -296,6 +296,7 @@ button { cursor: pointer; font-family: inherit; transition: 0.3s; border: none; 
 
     /* 登录卡片 */
     .login-card { padding: 28px 22px; }
+    .modal-content { padding: 24px 20px; }
 }
 
 @media (max-width: 480px) {
@@ -959,6 +960,7 @@ function rollBlindBox(pool, imgId, nameId, descId, isHome) {
         document.getElementById('homeBoxDisplay').classList.add('rolling');
     } else {
         document.getElementById('resultModal').style.display = 'flex';
+        lockBody();
         document.getElementById('modalResultImg').innerHTML = `<div class="img-placeholder rolling">🎁</div>`;
         document.getElementById('modalResultPrice').innerText = "￥ --";
     }
@@ -999,8 +1001,12 @@ window.confirmChoice = function() {
     if (selectedFood) showToast(`记录成功：今天吃 ${selectedFood.name}`);
 };
 
+function lockBody() { document.body.style.overflow = 'hidden'; }
+function unlockBody() { document.body.style.overflow = ''; }
+
 window.closeModal = function() {
     document.getElementById('resultModal').style.display = 'none';
+    unlockBody();
 };
 
 // ============ 9. 添加数据弹窗 ============
@@ -1008,9 +1014,10 @@ const addModal = document.getElementById('addModal');
 document.getElementById('navAddBtn').onclick = (e) => {
     e.preventDefault();
     addModal.style.display = 'flex';
+    lockBody();
     document.getElementById('foodMerchantSelect').innerHTML = merchants.map(m => `<option value="${m.id}">${m.name}</option>`).join('');
 };
-window.closeAddModal = () => addModal.style.display = 'none';
+window.closeAddModal = () => { addModal.style.display = 'none'; unlockBody(); };
 
 document.getElementById('addType').onchange = (e) => {
     const isM = e.target.value === 'merchant';
@@ -1126,10 +1133,12 @@ window.openEditFood = function(id) {
         preview.src = v || '';
     };
     document.getElementById('editModal').style.display = 'flex';
+    lockBody();
 };
 
 window.closeEditModal = function() {
     document.getElementById('editModal').style.display = 'none';
+    unlockBody();
     editingFood = null;
 };
 
@@ -1270,6 +1279,16 @@ function aiSend() {
 }
 aiSendBtn.onclick = aiSend;
 aiInput.addEventListener('keydown', e => { if (e.key === 'Enter') aiSend(); });
+
+// 点击遮罩空白处关闭弹窗
+document.querySelectorAll('.modal-overlay').forEach(overlay => {
+    overlay.addEventListener('click', e => {
+        if (e.target !== overlay) return;
+        if (overlay.id === 'addModal') closeAddModal();
+        else if (overlay.id === 'editModal') closeEditModal();
+        else if (overlay.id === 'resultModal') closeModal();
+    });
+});
 
 // ============ 12. 本地演示登录 ============
 const DEMO_ACCOUNT = { user: 'admin', pass: '123456' };
